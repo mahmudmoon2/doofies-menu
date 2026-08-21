@@ -12,7 +12,10 @@ function App() {
 
   return (
     <div className="min-h-screen bg-[#fdfbf7] relative font-sans">
-      <Toaster position="bottom-center" />
+      <Toaster 
+        position="bottom-center" 
+        toastOptions={{ duration: 1000 }} 
+      />
       <Navbar />
       <MenuList />
       
