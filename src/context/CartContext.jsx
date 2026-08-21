@@ -5,6 +5,7 @@ export const CartContext = createContext();
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [hasSeenPopup, setHasSeenPopup] = useState(false);
 
   const addToCart = (item, selectedSize = null, selectedPrice = null) => {
     setCart(prevCart => {
@@ -39,7 +40,7 @@ export const CartProvider = ({ children }) => {
   const clearCart = () => setCart([]);
 
   return (
-    <CartContext.Provider value={{ cart, addToCart, removeFromCart, clearCart, isCartOpen, setIsCartOpen }}>
+    <CartContext.Provider value={{ cart, addToCart, removeFromCart, clearCart, isCartOpen, setIsCartOpen, hasSeenPopup, setHasSeenPopup }}>
       {children}
     </CartContext.Provider>
   );
