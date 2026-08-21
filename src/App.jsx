@@ -27,7 +27,7 @@ function App() {
       {/* Floating Cart Button */}
       <button 
         onClick={() => setIsCartOpen(true)}
-        className="fixed bottom-6 right-6 bg-red-600 hover:bg-red-700 text-white p-4 rounded-full shadow-2xl z-40 flex items-center justify-center transition-all hover:scale-105 active:scale-95 border-2 border-red-500"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 bg-red-600 hover:bg-red-700 text-white p-3 sm:p-4 rounded-full shadow-2xl z-40 flex items-center justify-center transition-all hover:scale-105 active:scale-95 border-2 border-red-500"
       >
         <div className="relative">
           <svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">

@@ -9,7 +9,7 @@ const FloatingWhatsApp = () => {
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 left-6 z-40 bg-[#25D366] text-white p-4 rounded-full flex items-center justify-center transition-transform hover:scale-110 active:scale-95 group"
+      className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 bg-[#25D366] text-white p-3 sm:p-4 rounded-full flex items-center justify-center transition-transform hover:scale-110 active:scale-95 group"
       style={{
         boxShadow: '0 0 20px rgba(37, 211, 102, 0.5)',
         animation: 'glow 2s infinite alternate'

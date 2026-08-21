@@ -53,7 +53,7 @@ const MenuList = () => {
             <button
               key={category.category}
               onClick={() => scrollToCategory(category.category)}
-              className={`whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-bold transition-all shadow-sm ${
+              className={`whitespace-nowrap px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all shadow-sm ${
                 activeCategory === category.category
                   ? 'bg-red-600 text-white border-2 border-red-600'
                   : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-2 border-transparent hover:bg-red-50 dark:hover:bg-gray-700 hover:text-red-600 dark:hover:text-white'
@@ -69,9 +69,11 @@ const MenuList = () => {
       <div className="space-y-12">
         {menuData.map((category) => (
           <div key={category.category} id={`category-${category.category}`} className="scroll-mt-40">
-            <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white mb-8 border-b-2 border-red-600 inline-block pb-2">
-              {category.category}
-            </h2>
+            <div className="text-center w-full">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white mb-8 border-b-2 border-red-600 inline-block pb-2 px-4">
+                {category.category}
+              </h2>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
               {category.items.map(item => (
                 <div key={item.id} className="bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 dark:border-gray-700">
