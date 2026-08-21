@@ -32,8 +32,8 @@ const MenuItem = ({ item }) => {
       <div className="flex space-x-4">
         <img src={item.image_url} alt={item.title} className="w-24 h-24 sm:w-32 sm:h-32 object-cover rounded-xl shadow-sm" />
         <div className="flex-1 flex flex-col">
-          <h3 className="font-bold text-lg sm:text-xl text-gray-800 leading-tight">{item.title}</h3>
-          <p className="text-sm text-gray-500 mt-1 mb-2 line-clamp-2">{item.description}</p>
+          <h3 className="font-bold text-lg sm:text-xl text-gray-800 dark:text-gray-100 leading-tight">{item.title}</h3>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1 mb-2 line-clamp-2">{item.description}</p>
           
           {!item.is_available && (
             <span className="bg-red-500 text-white px-3 py-1 text-[10px] sm:text-xs rounded-full font-bold uppercase tracking-wider self-start mt-auto">
@@ -54,7 +54,7 @@ const MenuItem = ({ item }) => {
                   className={`px-3 py-1 text-xs font-semibold rounded-full border transition-all ${
                     selectedSize === v.size 
                       ? 'bg-red-600 border-red-600 text-white shadow-sm' 
-                      : 'bg-gray-50 border-gray-200 text-gray-600 hover:border-red-400'
+                      : 'bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-red-400 dark:hover:border-red-500'
                   }`}
                 >
                   {v.size}
@@ -64,8 +64,8 @@ const MenuItem = ({ item }) => {
           )}
           
           <div className="flex justify-between items-center mt-1">
-            <span className="font-extrabold text-gray-900 text-lg">
-              {currentPrice} <span className="text-sm font-medium text-gray-500">৳</span>
+            <span className="font-extrabold text-gray-900 dark:text-white text-lg">
+              {currentPrice} <span className="text-sm font-medium text-gray-500 dark:text-gray-400">৳</span>
             </span>
             <button 
               onClick={handleAdd}

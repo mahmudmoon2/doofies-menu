@@ -42,12 +42,12 @@ const CartModal = () => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm transition-opacity">
       <div 
-        className="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden shadow-2xl transform transition-all relative border border-gray-100"
+        className="bg-white dark:bg-gray-900 rounded-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden shadow-2xl transform transition-all relative border border-gray-100 dark:border-gray-800"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-5 border-b border-gray-100 flex justify-between items-center bg-gray-50/80">
-          <h2 className="text-2xl font-bold text-gray-800 flex items-center">
+        <div className="p-5 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center bg-gray-50/80 dark:bg-gray-800/80">
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100 flex items-center">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
             </svg>
@@ -55,7 +55,7 @@ const CartModal = () => {
           </h2>
           <button 
             onClick={() => setIsCartOpen(false)}
-            className="text-gray-400 hover:text-red-600 hover:bg-red-50 p-2 rounded-full transition-colors"
+            className="text-gray-400 dark:text-gray-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 p-2 rounded-full transition-colors"
           >
             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -64,7 +64,7 @@ const CartModal = () => {
         </div>
 
         {/* Content */}
-        <div className="p-5 overflow-y-auto flex-1 bg-white">
+        <div className="p-5 overflow-y-auto flex-1 bg-white dark:bg-gray-900">
           {cart.length === 0 ? (
             <div className="text-center py-12">
               <div className="text-gray-300 mb-4 flex justify-center">
@@ -84,17 +84,17 @@ const CartModal = () => {
             <div className="space-y-4">
               <div className="space-y-3">
                 {cart.map((item, idx) => (
-                  <div key={`${item.id}-${item.selectedSize}-${idx}`} className="flex justify-between items-center p-3 hover:bg-gray-50 rounded-xl transition-colors border border-gray-100">
+                  <div key={`${item.id}-${item.selectedSize}-${idx}`} className="flex justify-between items-center p-3 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl transition-colors border border-gray-100 dark:border-gray-800">
                     <div className="flex-1">
-                      <h4 className="font-semibold text-gray-800">{item.title}</h4>
-                      {item.selectedSize && <span className="inline-block mt-1 text-xs px-2 py-0.5 bg-gray-200 text-gray-700 rounded-md">{item.selectedSize}</span>}
-                      <p className="text-sm font-medium text-red-600 mt-1">{item.price} ৳ <span className="text-gray-400 text-xs">x {item.quantity}</span></p>
+                      <h4 className="font-semibold text-gray-800 dark:text-gray-200">{item.title}</h4>
+                      {item.selectedSize && <span className="inline-block mt-1 text-xs px-2 py-0.5 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md">{item.selectedSize}</span>}
+                      <p className="text-sm font-medium text-red-600 dark:text-red-400 mt-1">{item.price} ৳ <span className="text-gray-400 dark:text-gray-500 text-xs">x {item.quantity}</span></p>
                     </div>
                     <div className="flex items-center space-x-4 pl-4">
-                      <span className="font-bold text-gray-800">{item.price * item.quantity} ৳</span>
+                      <span className="font-bold text-gray-800 dark:text-gray-200">{item.price * item.quantity} ৳</span>
                       <button 
                         onClick={() => removeFromCart(item.id, item.selectedSize)}
-                        className="text-red-400 hover:text-red-600 hover:bg-red-50 p-1.5 rounded-lg transition-colors"
+                        className="text-red-400 dark:text-red-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 p-1.5 rounded-lg transition-colors"
                       >
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -105,39 +105,39 @@ const CartModal = () => {
                 ))}
               </div>
               
-              <div className="bg-gray-50 p-4 rounded-xl border border-gray-100 mt-6">
+              <div className="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl border border-gray-100 dark:border-gray-800 mt-6">
                 <div className="flex justify-between items-center font-bold text-xl">
-                  <span className="text-gray-800">Total</span>
-                  <span className="text-red-600">{totalPrice} ৳</span>
+                  <span className="text-gray-800 dark:text-gray-200">Total</span>
+                  <span className="text-red-600 dark:text-red-400">{totalPrice} ৳</span>
                 </div>
-                <p className="text-xs text-gray-500 mt-1 text-right">+ 20 TK/km delivery from Mirpur 14</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 text-right">+ 20 TK/km delivery from Mirpur 14</p>
               </div>
             </div>
           )}
 
           {cart.length > 0 && (
             <form onSubmit={handleCheckout} className="mt-8 space-y-4">
-              <h3 className="font-bold text-gray-800 border-b pb-2">Delivery Details</h3>
+              <h3 className="font-bold text-gray-800 dark:text-gray-200 border-b border-gray-200 dark:border-gray-800 pb-2">Delivery Details</h3>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide">Name</label>
+                  <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1 uppercase tracking-wide">Name</label>
                   <input 
                     type="text" 
                     placeholder="Your Name" 
                     required
-                    className="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white transition-all"
+                    className="w-full p-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white dark:focus:bg-gray-700 text-gray-900 dark:text-gray-100 transition-all placeholder-gray-400 dark:placeholder-gray-500"
                     value={formData.name}
                     onChange={e => setFormData({...formData, name: e.target.value})}
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide">Phone</label>
+                  <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1 uppercase tracking-wide">Phone</label>
                   <input 
                     type="tel" 
                     placeholder="Phone Number" 
                     required
-                    className="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white transition-all"
+                    className="w-full p-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white dark:focus:bg-gray-700 text-gray-900 dark:text-gray-100 transition-all placeholder-gray-400 dark:placeholder-gray-500"
                     value={formData.phone}
                     onChange={e => setFormData({...formData, phone: e.target.value})}
                   />
@@ -145,12 +145,12 @@ const CartModal = () => {
               </div>
               
               <div>
-                <label className="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide">Address</label>
+                <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1 uppercase tracking-wide">Address</label>
                 <textarea 
                   placeholder="Exact Location (Address)" 
                   required
                   rows="2"
-                  className="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white transition-all resize-none"
+                  className="w-full p-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:bg-white dark:focus:bg-gray-700 text-gray-900 dark:text-gray-100 transition-all resize-none placeholder-gray-400 dark:placeholder-gray-500"
                   value={formData.location}
                   onChange={e => setFormData({...formData, location: e.target.value})}
                 />
