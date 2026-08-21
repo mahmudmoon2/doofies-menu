@@ -2,6 +2,8 @@ import React, { useContext } from 'react';
 import Navbar from './components/Navbar';
 import MenuList from './components/MenuList';
 import CartModal from './components/CartModal';
+import AnimatedBackground from './components/AnimatedBackground';
+import FloatingWhatsApp from './components/FloatingWhatsApp';
 import { CartContext } from './context/CartContext';
 import { Toaster } from 'react-hot-toast';
 
@@ -11,7 +13,8 @@ function App() {
   const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-[#fdfbf7] relative font-sans">
+    <div className="min-h-screen relative font-sans text-gray-900">
+      <AnimatedBackground />
       <Toaster 
         position="bottom-center" 
         toastOptions={{ duration: 1000 }} 
@@ -19,6 +22,8 @@ function App() {
       <Navbar />
       <MenuList />
       
+      {/* Floating Buttons */}
+      <FloatingWhatsApp />
       {/* Floating Cart Button */}
       <button 
         onClick={() => setIsCartOpen(true)}
