@@ -35,7 +35,7 @@ const MenuItem = ({ item }) => {
               <span className="font-sans">{itemTitle}</span> কার্টে যোগ করা হয়েছে!
             </p>
             <p className="mt-1.5 text-sm text-gray-600 dark:text-gray-300 font-semibold leading-snug">
-              ডেলিভারি চার্জ মিরপুর ১৪ থেকে প্রতি কিলোমিটার ২০ টাকা করে
+              ডেলিভারি চার্জ মিরপুর 14 থেকে প্রতি কিলোমিটার 20 টাকা করে
             </p>
           </div>
           <div className="ml-4 flex-shrink-0 flex">
